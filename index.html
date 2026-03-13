@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LifeLink — Donate Blood</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg1: #fff5f6;
+            --accent: #e63946;
+            --accent-2: #ff6b6b;
+            --card: #ffffff;
+            --muted: #67718a;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Poppins', system-ui, Segoe UI, Arial;
+            margin: 0;
+            background: linear-gradient(180deg, var(--bg1), #fff);
+            color: #0f1724;
+            line-height: 1.45
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 24px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: #fff
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #fff8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(230, 57, 70, 0.12)
+        }
+
+        header h1 {
+            font-size: 20px;
+            margin: 0;
+            letter-spacing: 0.4px
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .tab {
+            background: transparent;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.95);
+            opacity: 0.95
+        }
+
+        .tab.active {
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.06)
+        }
+
+        .download-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #fff;
+            cursor: pointer
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 26px auto;
+            padding: 0 18px;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 20px;
+            align-items: start
+        }
+
+        /* Left content */
+        .panel {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(15, 23, 36, 0.06)
+        }
+
+        .hero {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
+
+        .hero .left {
+            flex: 1
+        }
+
+        .kicker {
+            display: inline-block;
+            background: linear-gradient(90deg, #fff0f0, #fff6f6);
+            padding: 6px 10px;
+            border-radius: 999px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        .hero h2 {
+            margin: 10px 0 6px;
+            font-size: 26px;
+            color: var(--accent)
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        .cta-row {
+            margin-top: 14px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: white;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #f5d0d0;
+            padding: 10px 14px;
+            border-radius: 12px;
+            color: var(--accent);
+            cursor: pointer
+        }
+
+        .illustration {
+            width: 320px;
+            flex-shrink: 0
+        }
+
+        /* sections */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px
+        }
+
+        .stat {
+            background: linear-gradient(90deg, #fff4f4, #fffaf0);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(230, 57, 70, 0.06)
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        /* Right column (sidebar) */
+        .sidebar {
+            position: sticky;
+            top: 28px
+        }
+
+        .card-compact {
+            padding: 14px;
+            border-radius: 12px;
+            background: var(--card);
+            box-shadow: 0 6px 18px rgba(15, 23, 36, 0.04);
+            margin-bottom: 12px
+        }
+
+        .right-box {
+            background: linear-gradient(180deg, #fff6f6, #fff);
+            border: 1px solid rgba(230, 57, 70, 0.06);
+            padding: 12px;
+            border-radius: 10px
+        }
+
+        .right-box h4 {
+            margin: 0 0 8px 0;
+            color: var(--accent)
+        }
+
+        .alert {
+            background: #fff4f4;
+            border-left: 4px solid rgba(230, 57, 70, 0.12);
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 8px
+        }
+
+        /* Forms and lists */
+        form {
+            display: grid;
+            gap: 10px
+        }
+
+        label {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            font-size: 14px
+        }
+
+        .result {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px dashed #f6eaea;
+            margin-bottom: 8px;
+            background: linear-gradient(180deg, #fff, #fffaf8)
+        }
+
+        .blood-pill {
+            background: rgba(230, 57, 70, 0.08);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            color: var(--accent)
+        }
+
+        footer {
+            max-width: 1150px;
+            margin: 18px auto;
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* responsive */
+        @media(max-width:980px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            .illustration {
+                display: none
+            }
+
+            .sidebar {
+                position: static
+            }
+
+            header {
+                padding: 12px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <div class="logo">LL</div>
+            <div>
+                <h1 style="margin:0;font-size:18px">LIFELINK</h1>
+                <div class="small" style="margin-top:4px;color:rgba(255,255,255,0.92)">Smart platform for donating blood
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <button class="tab active" data-tab="home">Home</button>
+            <button class="tab" data-tab="register">Registration</button>
+            <button class="tab" data-tab="search">Search Donor</button>
+            <button class="tab" data-tab="info">Info</button>
+            <button class="tab" data-tab="contact">Contact</button>
+            <button class="tab" data-tab="login">Login</button>
+            <button class="tab" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+
+        </nav>
+    </header>
+
+    <main>
+        <div class="content">
+            <!-- HOME -->
+            <section class="panel" id="home" style="display:block">
+                <div class="hero">
+                    <div class="left">
+                        <span class="kicker">Community Driven</span>
+                        <h2>Donate blood. Save lives. Be the lifeline your community needs.</h2>
+                        <p class="small">LIFELINK connects willing donors to hospitals and patients — simple, fast, and
+                            safe. Use the tabs to register, search donors, or get more information.</p>
+                        <div class="cta-row">
+                            <button class="btn-primary" onclick="showTab('register')">Become a Donor</button>
+                            <button class="btn-secondary" onclick="showTab('search')">Find a Donor</button>
+                        </div>
+
+                        <div class="grid-2" aria-hidden="false">
+                            <div class="stat">
+                                <div style="font-size:20px;font-weight:700" id="statTotal">0</div>
+                                <div class="small">Total Registrations</div>
+                            </div>
+                            <div class="stat">
+                                <div style="font-size:20px;font-weight:700" id="statDon">0</div>
+                                <div class="small">Successful Donations</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="illustration">
+                        <!-- unDraw illustration -->
+                        <img src="https://undraw.co/api/illustrations/eb73f3f7-3a1e-4326-9a97-2f1f5e9e3c4b" alt=""
+                            style="width:100%;border-radius:12px;box-shadow:0 12px 30px rgba(15,23,36,0.08)">
+                    </div>
+                </div>
+
+                <div style="margin-top:18px">
+                    <h3 style="margin:0 0 8px 0">Recent Donors</h3>
+                    <div id="adminViewAll" style="display:none; margin-bottom:10px">
+                        <button class="btn-secondary" onclick="renderAllDonorsForAdmin()">
+                            View All Donors (Admin)
+                        </button>
+                    </div>
+
+                    <div id="recentList"></div>
+                </div>
+            </section>
+
+            <!-- REGISTER -->
+            <section class="panel" id="register" style="display:none">
+                <h3 style="margin-top:0;color:var(--accent)">Register as a Donor</h3>
+                <form id="regForm">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                        <div><label for="name">Full name</label><input id="name" required></div>
+                        <div><label for="age">Age</label><input id="age" type="number" min="16" max="80"></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
+                        <div><label for="blood">Blood group</label><select id="blood" required>
+                                <option value="">Choose</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                            </select></div>
+                        <div><label for="gender">Gender</label><select id="gender">
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
+                        <div><label for="phone">Phone</label><input id="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div><label for="city">City</label><input id="city"></div>
+                    </div>
+                    <div style="margin-top:6px"><label for="last">Last donation date (optional)</label><input id="last"
+                            type="date"></div>
+                    <div style="margin-top:6px"><label for="notes">Notes</label><textarea id="notes" rows="2"
+                            placeholder="e.g., available weekends"></textarea></div>
+
+                    <div style="display:flex;gap:10px;margin-top:12px">
+                        <button class="btn-primary" type="submit">Save Donor</button>
+                        <button type="button" class="btn-secondary" onclick="clearForm()">Clear</button>
+                    </div>
+                    <div id="regmsg" class="small" style="margin-top:8px"></div>
+                </form>
+            </section>
+
+            <!-- SEARCH -->
+            <section class="panel" id="search" style="display:none">
+                <h3 style="margin-top:0;color:var(--accent)">Search Donor</h3>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <select id="sbg">
+                        <option value="">Any Blood Group</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+                    <input id="scity" placeholder="City (leave blank for any)">
+                    <input id="sname" placeholder="Name contains">
+                    <button class="btn-primary" id="searchBtn">Search</button>
+                    <button class="btn-secondary" id="resetSearch">Reset</button>
+                </div>
+                <div id="searchResults" style="margin-top:12px"></div>
+            </section>
+
+            <!-- INFO -->
+            <section class="panel" id="info" style="display:none">
+                <h3 style="margin-top:0;color:var(--accent)">Why Donate?</h3>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+                    <div class="card-compact card" style="text-align:center">
+                        <img src="https://img.icons8.com/fluency/48/000000/heart-with-pulse.png" alt=""
+                            style="width:48px;height:48px">
+                        <h4 style="margin:8px 0 6px 0">Save Lives</h4>
+                        <div class="small">One donation can help multiple patients in need.</div>
+                    </div>
+                    <div class="card-compact card" style="text-align:center">
+                        <img src="https://img.icons8.com/fluency/48/000000/medical-doctor.png" alt=""
+                            style="width:48px;height:48px">
+                        <h4 style="margin:8px 0 6px 0">Support Hospitals</h4>
+                        <div class="small">Keep blood banks stocked for emergencies and surgeries.</div>
+                    </div>
+                    <div class="card-compact card" style="text-align:center">
+                        <img src="https://img.icons8.com/fluency/48/000000/calendar.png" alt=""
+                            style="width:48px;height:48px">
+                        <h4 style="margin:8px 0 6px 0">Community Care</h4>
+                        <div class="small">Join scheduled drives or host a local camp.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section class="panel" id="contact" style="display:none">
+                <h3 style="margin-top:0;color:var(--accent)">Contact</h3>
+                <form id="contactForm">
+                    <input id="cname" placeholder="Your name">
+                    <input id="cemail" placeholder="Email">
+                    <textarea id="cmessage" rows="4" placeholder="Message"></textarea>
+                    <div style="display:flex;gap:8px;margin-top:8px">
+                        <button class="btn-primary" type="submit">Send</button>
+                        <button class="btn-secondary" type="button" onclick="openMail()">Open Mail</button>
+                    </div>
+                    <div id="cstat" class="small" style="margin-top:8px"></div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="card-compact panel">
+                <h4 style="margin:0 0 8px 0">🗃 Updates</h4>
+                <div id="alertsArea">
+                    <div class="small">Loading updates...</div>
+                </div>
+            </div>
+
+            <div class="card-compact right-box">
+                <h4>Quick Stats</h4>
+                <div class="small" style="margin-top:6px">Registrations: <strong id="stat_reg">0</strong></div>
+                <div class="small" style="margin-top:6px">Donations: <strong id="stat_don">0</strong></div>
+                <div class="small" style="margin-top:6px">Cities: <strong id="stat_cities">0</strong></div>
+            </div>
+
+            <div class="card-compact panel small" id="adminTools" style="display:none;">
+
+                <h4>Add Update (Admin)</h4>
+
+                <input id="updateText" placeholder="Update message">
+                <button class="btn-primary" onclick="addUpdate()">Add Update</button>
+
+                <hr style="margin:10px 0">
+
+                <!-- ✅ Successful donation button -->
+                <button class="btn-primary" onclick="increaseDonation()">
+                    ➕ Successful Donation
+                </button>
+                <button class="btn-secondary" onclick="decreaseDonation()">
+                    ➖ Reduce Donation
+                </button>
+
+                <div class="small" style="margin-top:8px">
+                    Only visible to admins
+                    <hr style="margin:10px 0">
+
+                    <h4>Messages</h4>
+                    <div id="messagesArea">
+                        <div class="small">Loading...</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+    </main>
+
+    <footer>Powered by LIFELINK — demo site. Run locally or deploy with hosting for multi-user use.</footer>
+    <section class="panel" id="login" style="display:none">
+        <h3>Login (Admin / Hospital)</h3>
+        <input id="lemail" placeholder="Email">
+        <input id="lpass" type="password" placeholder="Password">
+        <button class="btn-primary" onclick="login()">Login</button>
+        <div id="lmsg" class="small"></div>
+    </section>
+    <!-- Firebase -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfJGF0sAAAAAM971qX7YHu0NUa-nVXKkGrt9YfW"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-check-compat.js"></script>
+
+    <script>
+
+        // Firebase init
+        const firebaseConfig = {
+            apiKey: "AIzaSyC77xvcEj1uxkaaoIBxz-BUGXYaFULcoe8",
+            authDomain: "lifelink-97171.firebaseapp.com",
+            projectId: "lifelink-97171",
+            storageBucket: "lifelink-97171.firebasestorage.app",
+            messagingSenderId: "530653179988",
+            appId: "1:530653179988:web:82f06def3791f0bf3f7dc1"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+
+
+        // Auth + Firestore
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        window.addEventListener("load", () => {
+            renderRecent();
+        });
+
+    </script>
+
+
+    <script>
+        let currentUserRole = "public";
+
+        auth.onAuthStateChanged(async (user) => {
+            const adminBox = document.getElementById("adminTools");
+            const logoutBtn = document.getElementById("logoutBtn");
+
+            adminBox.style.display = "none";
+            logoutBtn.style.display = "none";
+            currentUserRole = "public";
+
+            if (!user) {
+                await loadUpdates();
+                await updateStats();   // 🌍 public updates
+                return;
+            }
+
+            const snap = await db.collection("users").doc(user.uid).get();
+
+            if (snap.exists && snap.data().role === "admin") {
+                currentUserRole = "admin";
+                adminBox.style.display = "block";
+                logoutBtn.style.display = "inline-block";
+
+                document.getElementById("adminViewAll").style.display = "block";
+
+                await renderAllDonorsForAdmin();   // 👈 important
+                await loadMessages();
+            }
+
+            await loadUpdates();
+            await updateStats();
+            renderRecent();// ✅ NOW role is known
+        });
+
+
+        // --- Tabs ---
+        const tabs = document.querySelectorAll('.tab');
+        function showTab(name) {
+            // toggle active tab button
+            tabs.forEach(t =>
+                t.classList.toggle('active', t.dataset.tab === name)
+            );
+
+            // hide all sections
+            document.querySelectorAll('section.panel').forEach(sec => {
+                sec.style.display = 'none';
+            });
+
+            // show selected section
+            const activeSection = document.getElementById(name);
+            if (activeSection) {
+                activeSection.style.display = 'block';
+            }
+        }
+        tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+        showTab('home');
+
+        async function login() {
+            const email = document.getElementById('lemail').value;
+            const password = document.getElementById('lpass').value;
+
+            try {
+                const cred = await auth.signInWithEmailAndPassword(email, password);
+                currentUser = cred.user;
+
+                const snap = await db.collection("users")
+                    .doc(currentUser.uid)
+                    .get();
+
+                if (!snap.exists) {
+                    document.getElementById('lmsg').innerText = "No role assigned";
+                    return;
+                }
+
+                currentRole = snap.data().role;
+                document.getElementById('lmsg').innerText =
+                    "Logged in as " + currentRole;
+
+            } catch (err) {
+                document.getElementById('lmsg').innerText = err.message;
+            }
+        }
+        async function logout() {
+            await auth.signOut();
+            alert("Logged out");
+            location.reload(); // clears admin UI immediately
+        }
+        // --- Storage helpers (local demo) ---
+        async function loadDonors() {
+            const snap = await db
+                .collection("donors")
+                .orderBy("createdAt", "desc")
+                .get();
+
+            return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        }
+
+        // Render recent donors
+        function renderRecent() {
+            if (currentUserRole === "admin") {
+                renderAllDonorsForAdmin();
+                return;
+            }
+
+            db.collection("donors")
+                .orderBy("createdAt", "desc")
+                .limit(4)
+                .onSnapshot(async (snap) => {
+
+                    const cont = document.getElementById("recentList");
+                    cont.innerHTML = "";
+
+                    if (snap.empty) {
+                        cont.innerHTML = "<div class='small'>No donors yet.</div>";
+                        return;
+                    }
+
+                    for (const doc of snap.docs) {
+
+                        const d = doc.data();
+                        let phone = "";
+
+                        if (currentUserRole === "admin") {
+                            const phoneDoc = await db.collection("donorPhones")
+                                .doc(doc.id)
+                                .get();
+
+                            if (phoneDoc.exists) {
+                                phone = phoneDoc.data().phone;
+                            }
+                        }
+
+                        const el = document.createElement("div");
+                        el.className = "result";
+
+                        el.innerHTML = `
+                <div>
+                    <div style="font-weight:700">${escapeHtml(d.name)}</div>
+                    <div class="small">${escapeHtml(d.city || "")}</div>
+                    ${currentUserRole === "admin" && phone ? `<div class="small">📞 ${escapeHtml(phone)}</div>` : ""}
+                </div>
+
+                <div style="text-align:right">
+                    <div class="blood-pill">${escapeHtml(d.blood)}</div>
+
+                    ${currentUserRole === "admin"
+                                ? `<button style="margin-top:6px"
+                           onclick="deleteDonor('${doc.id}')">
+                           Delete
+                           </button>`
+                                : ""
+                            }
+                </div>
+                `;
+
+                        cont.appendChild(el);
+                    }
+
+                });
+        }
+        async function renderAllDonorsForAdmin() {
+
+            if (currentUserRole !== "admin") return;
+
+            const snap = await db
+                .collection("donors")
+                .orderBy("createdAt", "desc")
+                .get();
+
+            const cont = document.getElementById("recentList");
+            cont.innerHTML = "<h4>All Donors (Admin)</h4>";
+
+            if (snap.empty) {
+                cont.innerHTML += "<div class='small'>No donors found.</div>";
+                return;
+            }
+
+            for (const doc of snap.docs) {
+
+                const d = doc.data();
+
+                let phone = "";
+
+                try {
+
+                    const phoneDoc = await db
+                        .collection("donorPhones")
+                        .doc(doc.id)
+                        .get();
+
+                    if (phoneDoc.exists) {
+                        phone = phoneDoc.data().phone;
+                    }
+
+                } catch (err) {
+                    console.error("Phone fetch error", err);
+                }
+                const el = document.createElement("div");
+                el.className = "result";
+
+                el.innerHTML = `
+        <div>
+            <div style="font-weight:700">${escapeHtml(d.name)}</div>
+            <div class="small">${escapeHtml(d.city || "")}</div>
+            ${phone ? `<div class="small">📞 ${escapeHtml(phone)}</div>` : ""}
+        </div>
+
+        <div style="text-align:right">
+            <div class="blood-pill">${escapeHtml(d.blood)}</div>
+
+            <button style="margin-top:6px"
+                onclick="deleteDonor('${doc.id}')">
+                Delete
+            </button>
+        </div>
+        `;
+
+                cont.appendChild(el);
+            }
+        }
+        // registration
+        document.getElementById('regForm').addEventListener('submit', async e => {
+            e.preventDefault();
+
+            const btn = e.target.querySelector("button[type='submit']");
+            btn.disabled = true;
+            btn.innerText = "Saved Successfully";
+
+
+            const donor = {
+                name: document.getElementById('name').value.trim(),
+                age: document.getElementById('age').value,
+                blood: document.getElementById('blood').value,
+                gender: document.getElementById('gender').value,
+                phone: document.getElementById('phone').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                last: document.getElementById('last').value,
+                notes: document.getElementById('notes').value.trim()
+            };
+
+            if (!donor.name || !donor.blood) {
+                document.getElementById('regmsg').innerText =
+                    'Please provide name and blood group';
+                btn.disabled = false;
+                btn.innerText = "Save Donor";
+                return;
+            }
+
+            await saveDonorToFirestore(donor);
+
+            const msg = document.getElementById('regmsg');
+            msg.innerText = "Saved successfully ✔";
+            msg.style.color = "green";
+
+            setTimeout(() => {
+                msg.innerText = "";
+            }, 3000);
+
+            e.target.reset();
+
+            btn.disabled = false;
+            btn.innerText = "Save Donor";
+            setTimeout(() => {
+                msg.innerText = "";
+                btn.disabled = false;
+                btn.innerText = "Save Donor";
+            }, 3000);
+
+
+            renderRecent();
+            updateStats();
+        });
+
+        // clear form
+        function clearForm() { document.getElementById('regForm').reset(); document.getElementById('regmsg').innerText = '' }
+
+        // contact
+        document.getElementById('contactForm').addEventListener('submit', async e => {
+            e.preventDefault();
+
+            await db.collection("messages").add({
+                name: document.getElementById('cname').value,
+                email: document.getElementById('cemail').value,
+                message: document.getElementById('cmessage').value,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            document.getElementById('cstat').innerText = "Message sent ✔";
+            e.target.reset();
+        });
+
+
+        // search
+        document.getElementById('searchBtn').addEventListener('click', async () => {
+            const bg = document.getElementById('sbg').value;
+            const city = document.getElementById('scity').value.trim().toLowerCase();
+            const nameq = document.getElementById('sname').value.trim().toLowerCase();
+            const all = await loadDonors();
+            const filtered = all.filter(d => { if (bg && d.blood !== bg) return false; if (city && String(d.city || '').toLowerCase().indexOf(city) === -1) return false; if (nameq && String(d.name || '').toLowerCase().indexOf(nameq) === -1) return false; return true });
+            const out = document.getElementById('searchResults'); out.innerHTML = '';
+            if (filtered.length === 0) { out.innerHTML = '<div class="small">No donors match your search.</div>'; return }
+            filtered.forEach(async d => {
+
+                let phone = "";
+
+                if (currentUserRole === "admin") {
+                    const phoneDoc = await db.collection("donorPhones")
+                        .doc(d.id)
+                        .get();
+
+                    if (phoneDoc.exists) {
+                        phone = phoneDoc.data().phone;
+                    }
+                }
+
+                const e = document.createElement('div');
+                e.className = 'result';
+
+                e.innerHTML = `
+  <div>
+    <div style='font-weight:700'>
+      ${escapeHtml(d.name)}
+      <span class='small' style='margin-left:8px'>
+        ${escapeHtml(d.city)}
+      </span>
+    </div>
+
+    ${currentUserRole === "admin" && phone
+                        ? `<div class="small">📞 ${escapeHtml(phone)}</div>`
+                        : ""
+                    }
+
+    <div class='small'>${escapeHtml(d.notes)}</div>
+  </div>
+
+  <div style='text-align:right'>
+    <div class='blood-pill'>${escapeHtml(d.blood)}</div>
+  </div>
+`;
+                out.appendChild(e);
+            });
+        })
+
+        // reset search
+        document.getElementById('resetSearch').addEventListener('click', () => { document.getElementById('sbg').value = ''; document.getElementById('scity').value = ''; document.getElementById('sname').value = ''; document.getElementById('searchResults').innerHTML = ''; })
+
+        // small utils
+        function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
+        function call(p) { if (!p) return alert('No phone'); location.href = 'tel:' + p }
+        function openMail() { location.href = 'mailto:admin@lifelink.example?subject=Contact%20from%20Site' }
+
+        // stats update
+        function updateStats() {
+
+            // live registration count
+            db.collection("donors").onSnapshot((snap) => {
+
+                const total = snap.size;
+
+                document.getElementById('stat_reg').innerText = total;
+                document.getElementById('statTotal').innerText = total;
+
+                const cities = new Set();
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    if (d.city) cities.add(d.city.toLowerCase());
+                });
+
+                document.getElementById('stat_cities').innerText = cities.size;
+
+            });
+
+            // live donation stats
+            db.collection("stats").doc("global").onSnapshot((doc) => {
+                if (doc.exists) {
+                    const count = doc.data().successfulDonations || 0;
+                    document.getElementById('stat_don').innerText = count;
+                    document.getElementById('statDon').innerText = count;
+                }
+            });
+
+        }
+
+
+        // download file (current HTML)
+
+        // =======================
+        // UPDATES (Firestore)
+        // =======================
+
+        // Load updates (public)
+        async function loadUpdates() {
+            const snap = await db
+                .collection("updates")
+                .orderBy("createdAt", "desc")
+                .get();
+
+            const area = document.getElementById("alertsArea");
+            area.innerHTML = "";
+
+            if (snap.empty) {
+                area.innerHTML = "<div class='small'>No updates</div>";
+                return;
+            }
+
+            snap.forEach(doc => {
+                const d = doc.data();
+                const el = document.createElement("div");
+                el.className = "alert";
+
+                el.innerHTML = `
+      <div>${escapeHtml(d.text)}</div>
+      ${currentUserRole === "admin"
+                        ? `<button 
+                style="margin-top:6px"
+                onclick="deleteUpdate('${doc.id}')">
+                 Delete
+             </button>`
+                        : ""
+                    }
+    `;
+
+                area.appendChild(el);
+            });
+        }
+
+        // Add update (ADMIN only)
+        async function addUpdate() {
+            if (!auth.currentUser || currentUserRole !== "admin") {
+                alert("Admins only");
+                return;
+            }
+
+            const text = document.getElementById("updateText").value.trim();
+            if (!text) return alert("Enter update text");
+
+            await db.collection("updates").add({
+                text,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                createdBy: auth.currentUser.uid
+            });
+
+            document.getElementById("updateText").value = "";
+            loadUpdates();
+        }
+        async function deleteUpdate(updateId) {
+            if (!auth.currentUser) {
+                alert("Not logged in");
+                return;
+            }
+
+            const snap = await db.collection("users").doc(auth.currentUser.uid).get();
+            if (!snap.exists || snap.data().role !== "admin") {
+                alert("Admins only");
+                return;
+            }
+
+            const ok = confirm("Delete this update?");
+            if (!ok) return;
+
+            await db.collection("updates").doc(updateId).delete();
+            await loadUpdates();
+        }
+        async function deleteDonor(donorId) {
+            if (!auth.currentUser) {
+                alert("Not logged in");
+                return;
+            }
+
+            const snap = await db.collection("users").doc(auth.currentUser.uid).get();
+            if (!snap.exists || snap.data().role !== "admin") {
+                alert("Admins only");
+                return;
+            }
+
+            const ok = confirm("Delete this donor?");
+            if (!ok) return;
+
+            // delete donor
+            await db.collection("donors").doc(donorId).delete();
+
+            // delete phone record
+            await db.collection("donorPhones").doc(donorId).delete();
+
+            await renderAllDonorsForAdmin();
+            await updateStats();
+        }
+        async function increaseDonation() {
+            if (!auth.currentUser || currentUserRole !== "admin") {
+                alert("Admins only");
+                return;
+            }
+
+            const ref = db.collection("stats").doc("global");
+
+            await ref.update({
+                successfulDonations: firebase.firestore.FieldValue.increment(1)
+            });
+
+            await updateStats(); // refresh UI
+        }
+        async function decreaseDonation() {
+            if (!auth.currentUser || currentUserRole !== "admin") {
+                alert("Admins only");
+                return;
+            }
+
+            const ref = db.collection("stats").doc("global");
+
+            const snap = await ref.get();
+            const current = snap.data()?.successfulDonations || 0;
+
+            if (current <= 0) {
+                alert("Cannot go below 0");
+                return;
+            }
+
+            await ref.update({
+                successfulDonations: firebase.firestore.FieldValue.increment(-1)
+            });
+
+            await updateStats(); // refresh UI
+        }
+        async function loadMessages() {
+            if (currentUserRole !== "admin") return;
+
+            const snap = await db.collection("messages")
+                .orderBy("createdAt", "desc")
+                .get();
+
+            const area = document.getElementById("messagesArea");
+            area.innerHTML = "";
+
+            if (snap.empty) {
+                area.innerHTML = "<div class='small'>No messages yet.</div>";
+                return;
+            }
+
+            snap.forEach(doc => {
+                const d = doc.data();
+                const box = document.createElement("div");
+                box.className = "alert";
+                box.style.marginBottom = "10px";
+
+                box.innerHTML = `
+            <strong>${escapeHtml(d.name || "No name")}</strong><br>
+            <div class="small">${escapeHtml(d.email || "No email")}</div>
+            <div style="margin-top:4px">${escapeHtml(d.message || "")}</div>
+
+            <button 
+                class="btn-secondary" 
+                style="margin-top:6px"
+                onclick="deleteMessage('${doc.id}')">
+                Delete
+            </button>
+        `;
+
+                area.appendChild(box);
+            });
+        }
+        async function deleteMessage(messageId) {
+            if (currentUserRole !== "admin") {
+                alert("Admins only");
+                return;
+            }
+
+            const ok = confirm("Delete this message?");
+            if (!ok) return;
+
+            await db.collection("messages").doc(messageId).delete();
+            await loadMessages();
+        }
+        async function saveDonorToFirestore(donor) {
+
+            const phone = donor.phone?.trim();
+            delete donor.phone;
+
+            donor.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+
+            const docRef = await db.collection("donors").add(donor);
+
+            // only save phone if user entered one
+            if (phone) {
+                await db.collection("donorPhones").doc(docRef.id).set({
+                    donorId: docRef.id,
+                    phone: phone
+                });
+            }
+        }
+    </script>
+
+</body>
+
+</html>
